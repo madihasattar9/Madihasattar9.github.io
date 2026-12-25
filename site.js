@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <footer class="site-footer">
     <a href="mailto:madiha.s@gmail.com">madiha.s@gmail.com</a>
     <div class="site-footer-social">
+      <a href="https://crosspolly.substack.com/" target="_blank" rel="noopener">Cross-Polly</a>
       <a href="https://twitter.com/MadihaSattar" target="_blank" rel="noopener">@MadihaSattar</a>
       <a href="https://www.linkedin.com/in/madiha-sattar/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
