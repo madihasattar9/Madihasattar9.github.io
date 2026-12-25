@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <header class="site-header">
     <nav class="site-nav" aria-label="Main">
       ${link('index.html#about', 'About', 'about')}
+      ${link('cross-polly.html', 'Cross-Polly', 'cross-polly')}
       ${link('fiction.html', 'Fiction', 'fiction')}
       ${link('reporting.html', 'Reporting &amp; Analysis', 'reporting')}
       ${link('interviews.html', 'Interviews', 'interviews')}

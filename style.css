@@ -102,6 +102,29 @@ main {
   max-width: 18em;
 }
 
+/* Cross-Polly: introduction and links above the list */
+.page-intro {
+  font-size: 1.12rem;
+  line-height: 1.82;
+  max-width: 36em;
+  margin-top: clamp(18px, 3vw, 26px);
+  text-wrap: pretty;
+}
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 22px;
+}
+.page-links a {
+  font-family: var(--label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-underline-offset: 3px;
+}
+
 /* ─── HOMEPAGE ───────────────────────────────────────── */
 .home-name {
   font-family: var(--display);
@@ -512,4 +535,14 @@ a.entry-title:hover { color: var(--ink); }
   .home-about { scroll-margin-top: 96px; }
   /* email on its own row, the other links together below it, as in the footer */
   .home-contact a:first-child { flex-basis: 100%; }
+}
+
+/* narrow phones: moving Interviews up keeps the six menu links on two rows */
+@media (max-width: 424px) {
+  .site-nav { gap: 6px 16px; }
+  .site-nav a { font-size: 0.66rem; order: 1; }
+  .site-nav a[href="index.html#about"],
+  .site-nav a[href="cross-polly.html"],
+  .site-nav a[href="fiction.html"],
+  .site-nav a[href="interviews.html"] { order: 0; }
 }
