@@ -102,6 +102,29 @@ main {
   max-width: 18em;
 }
 
+/* Cross-Polly: introduction and links above the list */
+.page-intro {
+  font-size: 1.12rem;
+  line-height: 1.82;
+  max-width: 36em;
+  margin-top: clamp(18px, 3vw, 26px);
+  text-wrap: pretty;
+}
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 22px;
+}
+.page-links a {
+  font-family: var(--label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-underline-offset: 3px;
+}
+
 /* ─── HOMEPAGE ───────────────────────────────────────── */
 .home-name {
   font-family: var(--display);
@@ -163,11 +186,11 @@ main {
 .home-about-text p:last-child { margin-bottom: 0; }
 
 /* email, X and LinkedIn under the bio (the homepage has no footer) */
-/* same sizing as the site footer, which keeps all three on one line at 375px */
+/* same sizing as the site footer; wraps to a second row on phones */
 .home-contact {
   display: flex;
-  flex-wrap: nowrap;
-  gap: clamp(10px, 2.5vw, 28px);
+  flex-wrap: wrap;
+  gap: 10px clamp(14px, 2.5vw, 28px);
   margin-top: clamp(32px, 5vw, 48px);
   padding-top: 18px;
   border-top: 1px solid var(--rule);
@@ -478,15 +501,15 @@ a.entry-title:hover { color: var(--ink); }
 .back-link a:hover { color: var(--ink); }
 
 /* ─── FOOTER (injected by site.js) ───────────────────── */
-/* one line at every width: the clamped size keeps three links off a second row at 375px */
+/* one line on wider screens; wraps to a second row on phones */
 .site-footer {
   border-top: 1px solid var(--rule);
   padding: 26px var(--gutter) 34px;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(10px, 2.5vw, 28px);
+  gap: 10px clamp(14px, 2.5vw, 28px);
 }
 
 .site-footer-social {
@@ -510,4 +533,16 @@ a.entry-title:hover { color: var(--ink); }
 @media (max-width: 680px) {
   /* the header wraps to two rows of links here, so land the About anchor below it */
   .home-about { scroll-margin-top: 96px; }
+  /* email on its own row, the other links together below it, as in the footer */
+  .home-contact a:first-child { flex-basis: 100%; }
+}
+
+/* narrow phones: moving Interviews up keeps the six menu links on two rows */
+@media (max-width: 424px) {
+  .site-nav { gap: 6px 16px; }
+  .site-nav a { font-size: 0.66rem; order: 1; }
+  .site-nav a[href="index.html#about"],
+  .site-nav a[href="cross-polly.html"],
+  .site-nav a[href="fiction.html"],
+  .site-nav a[href="interviews.html"] { order: 0; }
 }
