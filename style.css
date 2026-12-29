@@ -6,7 +6,7 @@
   --body: #3a3632;       /* excerpts, running text */
   --mid: #4a4642;        /* tagline, standfirsts */
   --quiet: #6f6b66;      /* nav links, footer, credits */
-  --faint: #8c8882;      /* dates, small labels */
+  --faint: #6f6b66;      /* dates, small labels; dark enough to read at small sizes */
   --rule: #e7e5e1;       /* hairlines between entries */
   --rule-strong: #0a0a0a;/* rule that opens a list or the About block */
   --link: #2970b8;       /* article titles that link out */
@@ -112,8 +112,10 @@ main {
   color: var(--mid);
   max-width: 27em;
   margin-top: clamp(18px, 3vw, 26px);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
+/* keeps a hyphenated word on one line */
+.nowrap { white-space: nowrap; }
 .page-intro {
   max-width: 36em;
   margin-top: clamp(18px, 3vw, 26px);
@@ -129,8 +131,9 @@ main {
 .page-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px 28px;
-  margin-top: 22px;
+  margin-top: 32px;
 }
 .page-links a {
   font-family: var(--label);
@@ -140,6 +143,17 @@ main {
   text-transform: uppercase;
   text-underline-offset: 3px;
 }
+
+/* the main action in the row: a solid button */
+.page-links a.page-button {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: var(--paper);
+  padding: 13px 20px;
+  text-decoration: none;
+}
+.page-links a.page-button:hover { background: var(--paper); color: var(--ink); }
 
 /* ─── HOMEPAGE ───────────────────────────────────────── */
 .home-name {
@@ -528,10 +542,12 @@ a.entry-title:hover { color: var(--ink); }
   gap: 10px clamp(14px, 2.5vw, 28px);
 }
 
+.site-footer-main,
 .site-footer-social {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(10px, 2.5vw, 26px);
+  gap: 10px clamp(10px, 2.5vw, 26px);
 }
 
 .site-footer a {
@@ -544,17 +560,35 @@ a.entry-title:hover { color: var(--ink); }
   white-space: nowrap;
 }
 .site-footer a:hover { color: var(--ink); }
+.site-footer a.site-footer-name { color: var(--ink); font-weight: 500; }
 
 /* ─── PHONES ─────────────────────────────────────────── */
 @media (max-width: 680px) {
   /* the header wraps to two rows of links here, so land the About anchor below it */
   .home-about { scroll-margin-top: 96px; }
+  /* small labels need to be larger on a phone; tighter tracking makes room */
+  .site-nav { gap: 8px 14px; }
+  .site-nav a { font-size: 0.75rem; letter-spacing: 0.05em; }
+  .entry-date,
+  .entry-label,
+  .piece-label,
+  .back-link a,
+  .page-links a { font-size: 0.8rem; letter-spacing: 0.08em; }
+  .site-footer a,
+  .home-contact a { font-size: 0.8rem; letter-spacing: 0.05em; }
+  .site-footer { gap: 12px; }
+  .site-footer-main { flex-basis: 100%; gap: 12px 18px; }
+  .site-footer-social { gap: 12px 18px; }
+
+  /* blurbs run long on a phone, so covers line up with the top of the entry */
+  .work-list > .review-item { align-items: start; }
 }
 
-/* narrow phones: moving Interviews up keeps the six menu links on two rows */
+/* narrow phones; moving Interviews up keeps the six menu links on two rows */
 @media (max-width: 424px) {
-  .site-nav { gap: 6px 16px; }
-  .site-nav a { font-size: 0.66rem; order: 1; }
+  /* at this text size the homepage links need two rows: email first, the rest together */
+  .home-contact a:first-child { flex-basis: 100%; }
+  .site-nav a { order: 1; }
   .site-nav a[href="index.html#about"],
   .site-nav a[href="cross-polly.html"],
   .site-nav a[href="fiction.html"],
