@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500&family=Spectral:ital,wght@0,400;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
 
 :root {
   --paper: #ffffff;
@@ -103,18 +103,35 @@ main {
 }
 
 /* Cross-Polly: introduction and links above the list */
+.page-lead {
+  font-family: var(--display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+  line-height: 1.45;
+  color: var(--mid);
+  max-width: 27em;
+  margin-top: clamp(18px, 3vw, 26px);
+  text-wrap: balance;
+}
 .page-intro {
-  font-size: 1.12rem;
-  line-height: 1.82;
   max-width: 36em;
   margin-top: clamp(18px, 3vw, 26px);
+}
+.page-intro p {
+  font-size: 1.12rem;
+  line-height: 1.82;
+  margin: 0 0 1.15em;
   text-wrap: pretty;
 }
+.page-intro p:last-child { margin-bottom: 0; }
+.page-intro strong { font-weight: 600; }
 .page-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px 28px;
-  margin-top: 22px;
+  margin-top: 32px;
 }
 .page-links a {
   font-family: var(--label);
@@ -126,7 +143,6 @@ main {
 }
 
 /* the main action in the row: a solid button */
-.page-links { align-items: center; }
 .page-links a.page-button {
   background: var(--ink);
   border: 1px solid var(--ink);
@@ -198,7 +214,7 @@ main {
 .home-about-text p:last-child { margin-bottom: 0; }
 
 /* email, X and LinkedIn under the bio (the homepage has no footer) */
-/* same sizing as the site footer; wraps to a second row on phones */
+/* same sizing as the site footer; fits one line at 375px, wraps if narrower */
 .home-contact {
   display: flex;
   flex-wrap: wrap;
@@ -513,7 +529,7 @@ a.entry-title:hover { color: var(--ink); }
 .back-link a:hover { color: var(--ink); }
 
 /* ─── FOOTER (injected by site.js) ───────────────────── */
-/* one line on wider screens; wraps to a second row on phones */
+/* fits one line at 375px, wraps if narrower */
 .site-footer {
   border-top: 1px solid var(--rule);
   padding: 26px var(--gutter) 34px;
@@ -548,9 +564,6 @@ a.entry-title:hover { color: var(--ink); }
 @media (max-width: 680px) {
   /* the header wraps to two rows of links here, so land the About anchor below it */
   .home-about { scroll-margin-top: 96px; }
-  /* email on its own row, the other links together below it, as in the footer */
-  .home-contact a:first-child { flex-basis: 100%; }
-
   /* small labels need to be larger on a phone; tighter tracking makes room */
   .site-nav { gap: 8px 14px; }
   .site-nav a { font-size: 0.75rem; letter-spacing: 0.05em; }
@@ -566,8 +579,10 @@ a.entry-title:hover { color: var(--ink); }
   .site-footer-social { gap: 12px 18px; }
 }
 
-/* narrow phones: moving Interviews up keeps the six menu links on two rows */
+/* narrow phones; moving Interviews up keeps the six menu links on two rows */
 @media (max-width: 424px) {
+  /* at this text size the homepage links need two rows: email first, the rest together */
+  .home-contact a:first-child { flex-basis: 100%; }
   .site-nav a { order: 1; }
   .site-nav a[href="index.html#about"],
   .site-nav a[href="cross-polly.html"],
