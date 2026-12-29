@@ -114,6 +114,8 @@ main {
   margin-top: clamp(18px, 3vw, 26px);
   text-wrap: balance;
 }
+/* keeps a hyphenated word on one line */
+.nowrap { white-space: nowrap; }
 .page-intro {
   max-width: 36em;
   margin-top: clamp(18px, 3vw, 26px);
