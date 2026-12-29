@@ -1,8 +1,9 @@
-# Search engines and AI search tools are welcome. These four crawlers and
-# tokens collect pages that can be used to train AI models, so they are asked not to.
-# Google-Extended is left alone: it covers Gemini training and Gemini citations together.
+# Search engines and AI search tools are welcome. The crawlers and tokens
+# below cover AI training, so they are asked not to use this site.
+# Google-Extended also covers citations in Gemini; it doesn't affect Google Search.
 User-agent: GPTBot
 User-agent: ClaudeBot
+User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
 Disallow: /
